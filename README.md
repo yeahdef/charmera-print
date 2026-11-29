@@ -67,7 +67,21 @@ Charmeras come with one of two image sensors, and each needs a matching firmware
 | `v012` | OmniVision OV9732 | [`charmera-v012-2026-01-12-clean.bin`](https://github.com/the-dumping-grounds/charmera-firmware-v012) | ✅ tested |
 | `v006` | SuperPix SP140A | [`charmera-v006-2025-10-14-clean.bin`](https://github.com/the-dumping-grounds/charmera-firmware-v006) | ⚠️ builds cleanly, **never run on a camera** |
 
-**Start with `v012`.** If photo mode then freezes on the "SELECT MODE" screen (shutter sound, no viewfinder), the build doesn't match your sensor. The SD updater still works in that state, so flash the `v006` build instead.
+**Check before you flash.** Nothing on the camera's screen shows which firmware it runs (the boot screen and version stamp are the same on both), but its photos do. Copy a photo the camera took off its card, unedited, and run:
+
+```sh
+head -c 1500 PICT0001.JPG | strings | grep -E 'Generalplus|GPEncoder|Kodak'
+```
+
+| Output | Camera runs | Build |
+|---|---|---|
+| `GPEncoder` and `Generalplus` | v006 family (SP140A) | `v006` |
+| `GPEncoder` only | v012 (OV9732) | `v012` |
+| `Kodak` / `Charmera` | a modified v012 (e.g. charmera-toolkit's EXIF mod) | `v012` |
+
+(Method from [charmera-toolkit](https://github.com/daemond-dev/charmera-toolkit/blob/main/docs/02-RECOVERY.md), whose Android app can also read the card and tell you.)
+
+**If you can't check, start with `v012`.** If photo mode then freezes on the "SELECT MODE" screen (shutter sound, no viewfinder), the build doesn't match your sensor. The SD updater still works in that state, so flash the `v006` build instead.
 
 The [charmera-toolkit](https://github.com/daemond-dev/charmera-toolkit) project documents both builds, a sensor-ID probe, backups and [recovery](https://github.com/daemond-dev/charmera-toolkit/blob/main/docs/02-RECOVERY.md). Read its recovery guide before you flash. If you can, back up your camera's own firmware with a CH341A clip first; that is the only way back to exactly what shipped on it.
 
